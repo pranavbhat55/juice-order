@@ -1,0 +1,53 @@
+type User @table {
+  displayName: String!
+  email: String!
+  createdAt: Timestamp!
+  phoneNumber: String
+  address: String
+}
+
+type Juice @table {
+  name: String!
+  price: Float!
+  createdAt: Timestamp!
+  description: String
+  imageUrl: String
+}
+
+type Ingredient @table {
+  name: String!
+  pricePerUnit: Float!
+  unitOfMeasure: String!
+  createdAt: Timestamp!
+  description: String
+  imageUrl: String
+  available: Boolean
+}
+
+type Order @table {
+  user: User!
+  orderDate: Date!
+  totalAmount: Float!
+  status: String!
+  orderType: String!
+  createdAt: Timestamp!
+  pickupTime: Timestamp
+  deliveryAddress: String
+}
+
+type CustomJuice @table {
+  order: Order!
+  baseJuice: Juice
+  quantity: Int!
+  price: Float!
+  createdAt: Timestamp!
+  notes: String
+}
+
+type CustomJuiceIngredient @table(key: ["customJuice", "ingredient"]) {
+  customJuice: CustomJuice!
+  ingredient: Ingredient!
+  quantity: Int!
+  createdAt: Timestamp!
+  notes: String
+}
